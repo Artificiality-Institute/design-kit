@@ -137,6 +137,45 @@ The rules:
 
 `data-chosen` goes on a menu that has a choice made. Menus that share a `name` close one another. A choice set apart at the foot of a menu (a working view such as "not yet filed") goes in an `li.browse-quiet` after an `li.browse-rule`. The project adds a few lines of script to close an open menu on a click elsewhere or on Escape; each site has a small `BrowseBar` component that does this and builds the links.
 
+## The app shell
+
+For a signed-in site a person moves around in (the community, the tools site, the studio), `css/shell.css` (part of `kit.css`) gives the frame: the places a person can go, and the page beside them. Use it instead of inventing a sidebar per site.
+
+The rules:
+
+- **Places go on the left on a wide screen.** That is where people look for "where can I go" in nearly every tool they use. The right side is for things about what is on the page, and most pages need nothing there.
+- **On a phone the same list is one menu at the top**, under the site's header. Never let the list fall below the content. The menu's button names where the person is, and carries a count when something is new elsewhere.
+- **Every place is a link**, and where the person is has `aria-current="page"`.
+- **A count shows only when something is new.** It is the one filled thing in the list.
+- **Places with nothing in them are folded away** (`details.nav-more`), so the ones in use are not crowded.
+
+```html
+<div class="shell">
+	<aside class="shell-side">
+		<nav class="nav-list" aria-label="Spaces">
+			<ul>
+				<li><a href="/" aria-current="page"><span class="nav-name">All conversations</span></a></li>
+			</ul>
+			<div class="nav-group">Your spaces</div>
+			<ul>
+				<li><a href="/s/1"><span class="nav-name">New York · Dec 2026</span><span class="nav-n">2</span></a></li>
+			</ul>
+			<details class="nav-more">
+				<summary>4 more with nothing yet</summary>
+				<ul><li><a href="/s/2"><span class="nav-name">Chicago · Apr 2027</span></a></li></ul>
+			</details>
+		</nav>
+	</aside>
+	<details class="shell-menu">
+		<summary><span class="shell-menu-label">Space</span><span class="shell-menu-here">All conversations</span><span class="nav-n">2</span></summary>
+		<nav class="nav-list" aria-label="Spaces"><!-- the same list --></nav>
+	</details>
+	<div class="shell-main"><!-- the page --></div>
+</div>
+```
+
+The list is written twice, once for each width, and the stylesheet shows one; a site has a small component that writes both from one list and closes the phone's menu when the person moves to another page. `--shell-side` sets the list's width and `--shell-max` the frame's.
+
 ## Component idioms
 
 **Stat card**: bordered card on paper, mono label, big Hedvig value.
