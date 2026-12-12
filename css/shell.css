@@ -21,7 +21,7 @@
  *                > details.nav-more > summary + ul        (places with nothing in them, folded away)
  * The menu is a <details>, so it opens and closes without a script. A few lines of script in the project
  * close it when the person moves to another page. */
-.shell { display: grid; gap: 0; max-width: var(--shell-max, 76rem); margin-inline: auto; padding-inline: 18px; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: var(--shell-max, 76rem); margin-inline: auto; padding-inline: 18px; }
 .shell-side { display: none; }
 .shell-main { min-width: 0; padding-block: 1.5rem 5rem; }
 @media (min-width: 56rem) {
