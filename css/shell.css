@@ -1,0 +1,66 @@
+/* The app shell: the frame of a signed-in site that a person moves around in (the community, and later the
+ * tools site and the studio), as against a site that is read (longform.css) or a list that is narrowed
+ * (browse.css). A list of places down the left on a wide screen; on a phone the same list as one menu at
+ * the top of the page. Every value is a token or role already in the kit.
+ *
+ * The pattern, and why:
+ *   - Places go on the left. The left edge is where people look for "where can I go" in nearly every tool
+ *     they use (mail, chat, documents), and a list read downward holds long names and grows without
+ *     pushing the page's content anywhere. The right side is for things about what is on the page.
+ *   - On a phone the list is a menu at the top, never a column dropped under the content, where nobody
+ *     scrolls to. Its button names where the person is and carries the count of what is new elsewhere.
+ *   - Every place is an ordinary link; where the person is has aria-current="page".
+ *   - A count shows only when there is something new, and is the one filled thing in the list.
+ *
+ * The markup (CLAUDE.md, "The app shell", has it whole). The list is written twice, once for each width,
+ * and the stylesheet shows one:
+ *   div.shell > aside.shell-side > nav.nav-list
+ *             > details.shell-menu > summary (span.shell-menu-label + span.shell-menu-here + span.nav-n) + nav.nav-list
+ *             > div.shell-main
+ *   nav.nav-list > div.nav-group (a label for a group) + ul > li > a[aria-current] > span.nav-name + span.nav-n
+ *                > details.nav-more > summary + ul        (places with nothing in them, folded away)
+ * The menu is a <details>, so it opens and closes without a script. A few lines of script in the project
+ * close it when the person moves to another page. */
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: var(--shell-max, 76rem); margin-inline: auto; padding-inline: 18px; }
+.shell-side { display: none; }
+.shell-main { min-width: 0; padding-block: 1.5rem 5rem; }
+@media (min-width: 56rem) {
+	.shell { grid-template-columns: var(--shell-side, 17rem) minmax(0, 1fr); gap: 3rem; padding-inline: 2rem; }
+	.shell-side { display: block; align-self: start; position: sticky; top: 0; max-height: 100vh; overflow: auto; padding-block: 2.25rem 2rem; }
+	.shell-menu { display: none; }
+	.shell-main { padding-block: 2.25rem 5rem; }
+}
+
+/* the phone's menu: a full-width button under the site's header, the list in a panel below it */
+.shell-menu { position: sticky; top: 0; z-index: 20; margin-inline: -18px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.shell-menu > summary {
+	list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 0.6rem; padding: 0.8rem 18px;
+	font-family: var(--font-serif); font-size: 15.5px; line-height: 1.3; color: var(--fg-1);
+}
+.shell-menu > summary::-webkit-details-marker { display: none; }
+.shell-menu > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.shell-menu-label { flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+.shell-menu-here { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-menu > summary::after { content: ""; flex: none; align-self: center; width: 0.45em; height: 0.45em; border-right: 1.5px solid var(--fg-3); border-bottom: 1.5px solid var(--fg-3); transform: translateY(-0.15em) rotate(45deg); transition: transform var(--duration-fast) var(--ease-out); }
+.shell-menu[open] > summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.shell-menu > .nav-list { padding: 0.25rem 12px 0.9rem; max-height: 70vh; overflow: auto; border-top: 1px solid var(--border); box-shadow: var(--shadow-md); }
+
+/* the list of places */
+.nav-list ul { list-style: none; margin: 0; padding: 0; }
+.nav-list .nav-group { margin: 1.1rem 0 0.35rem; padding-inline: 0.65rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+.nav-list > .nav-group:first-child { margin-top: 0; }
+.nav-list a {
+	display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.65rem; border-radius: var(--radius-sm);
+	font-family: var(--font-serif); font-size: 15.5px; line-height: 1.35; color: var(--fg-1); text-decoration: none; border: 0;
+	transition: background var(--duration-fast) var(--ease-out);
+}
+.nav-list a:hover { background: var(--paper-soft); color: var(--fg-1); }
+.nav-list a:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.nav-list a[aria-current="page"] { background: var(--paper-warm); }
+.nav-list .nav-name { min-width: 0; overflow-wrap: anywhere; }
+/* a count of what is new: on a link in the list, or on the phone menu's button */
+.nav-n { flex: none; min-width: 1.5em; padding: 0.1em 0.5em; border-radius: var(--radius-pill); background: var(--primary); color: var(--on-primary); font-family: var(--font-ui); font-size: 12px; font-weight: 600; line-height: 1.4; text-align: center; }
+/* places with nothing in them yet, folded away so they do not crowd the ones in use */
+.nav-more { margin-top: 0.6rem; }
+.nav-more > summary { cursor: pointer; padding: 0.4rem 0.65rem; font-family: var(--font-ui); font-size: 13.5px; color: var(--fg-3); }
+.nav-more a { color: var(--fg-2); font-size: 14.5px; }

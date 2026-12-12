@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 — 2026-12-12
+
+The app shell, for signed-in sites a person moves around in. Written for the community site.
+
+- **`css/shell.css`** (loaded by `kit.css`): a frame with a list of places down the left on a wide screen and the same list as one menu at the top on a phone (`.shell`, `.shell-side`, `.shell-menu`, `.shell-main`), and the list itself (`.nav-list`, `.nav-group`, `.nav-name`, `.nav-n` for a count of what is new, `.nav-more` for places folded away). `CLAUDE.md` has the markup and the rules.
+- Nothing existing changes. The new classes are opt-in.
+
 ## 1.4.0 — 2026-11-25
 
 For the chart forms added to the `present` package in its version 0.5.0. Nothing drawn today changes.
