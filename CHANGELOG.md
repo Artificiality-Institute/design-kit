@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1 — 2026-12-25
+
+The chart style guide only; no stylesheet changes and nothing drawn changes because of the kit.
+
+- **`docs/charts.md`, rule 5, says where a line's value axis starts** (Dave, 2026-12-24: "the y axis min/max is creating more dramatic charts than we should be creating"). The guide said only "Bars start at zero; lines may not". It now says a picture must not make a change look larger than it is: a line of a share, a count, a rate or money starts at zero whenever the data would still fill a quarter of the chart's height, an axis is cut to the data only when the values are closer together than that, and a score's axis runs its whole scale. "Choosing the form" gains a row for one measure read twice: two dots joined by a dashed line. Both are drawn by the `present` package from its version 0.7.0.
+
 ## 1.5.0 — 2026-12-12
 
 The app shell, for signed-in sites a person moves around in. Written for the community site.
