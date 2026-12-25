@@ -59,7 +59,13 @@ An editorial frame is one saved explorer state with a hand-written headline.
    a last resort for small multiples where the panel titles already carry the names.
 5. **Horizontal gridlines only**, hairline (`--chart-grid`), no axis lines, no tick marks, no
    chart border, no background fill. The y axis has three to five labelled gridlines; the zero
-   line is drawn when zero is on the chart. Bars start at zero; lines may not.
+   line is drawn when zero is on the chart.
+   **The value axis must not make a change look larger than it is.** Bars always start at zero.
+   A line of a measure with a meaningful zero (a share, a count, a rate, money) starts at zero
+   too, whenever the data would still fill at least a quarter of the chart's height; only values
+   closer together than that get an axis cut to the data. A score has no meaningful zero: its
+   axis runs the whole scale it is measured on (1 to 5), which the chart's definition names.
+   The recipes apply this themselves; a chart does not set its own axis to make a point.
 6. **Numbers in JetBrains Mono**, axis and micro-labels in Inter, never smaller than 10 px on
    screen or 7 pt in print. Value labels are shown where the reader will want the number (bar
    ends, the latest point, the emphasised series), not on every point.
@@ -87,6 +93,7 @@ The form serves the message, and the message is one of a few kinds:
 | how the subject has moved | line, the subject emphasised, comparators in context gray, labelled at the right end | `Line` |
 | the same measure across many places or series | small multiples on a common scale, one panel per unit, the subject's panel first | `SmallMultiples` |
 | a place in a ranking over a few readings | a rank strip: position, not gap | `RankStrip` |
+| one measure read twice, with nothing measured between | two dots joined by a dashed line, the earlier hollow, each with its value: a solid line would claim the readings between (the line recipe draws a two-reading series this way) | `Line` |
 | two publishers disagree | the series side by side on one scale, each named, the disagreement in the headline | `Line` |
 | a share of a whole | stacked bar, at most four parts, ordered by the story | `StackedBar` |
 | a before and after | slope chart | `Slope` |
