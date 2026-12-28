@@ -4,7 +4,7 @@
   "description": "Artificiality Institute design kit: foundations, named colors, palettes with chart ramps, semantic roles, chart roles and the chart style guide, Tailwind theme, fonts and logos.",
   "license": "MIT",
   "type": "module",
-  "files": ["css", "fonts", "assets", "bin", "scripts", "docs", "README.md", "CLAUDE.md", "LICENSE"],
+  "files": ["css", "fonts", "assets", "bin", "scripts", "docs", "README.md", "CLAUDE.md", "AGENTS.md", "LICENSE"],
   "exports": {
     ".": "./css/kit.css",
     "./css/*": "./css/*",
