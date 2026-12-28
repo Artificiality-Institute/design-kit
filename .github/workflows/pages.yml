@@ -27,7 +27,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site
-          cp -r css fonts assets preview _site/
+          cp -r css fonts assets preview tokens.json _site/
           # The kit's font paths are absolute (/fonts/) for projects; on Pages
           # the site lives under /design-kit/, so make them relative to the CSS.
           sed -i 's#url("/fonts/#url("../fonts/#g' _site/css/foundations.css
