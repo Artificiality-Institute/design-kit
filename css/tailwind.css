@@ -4,10 +4,6 @@
    kit (see README). `@theme inline` makes every utility resolve to the CSS
    variable at use time, so bg-primary, text-series-3 and the rest follow
    whatever data-palette is active, and no hex is repeated here.
-
-   Named colors (bg-clay, text-brand) are constants: use them when you mean
-   that exact hue. Slots (bg-primary, text-accent-warm) follow the palette:
-   use them for anything that should re-theme.
    ========================================================================= */
 
 @theme inline {
@@ -38,7 +34,9 @@
 	--color-clay: var(--clay);
 	--color-clay-deep: var(--clay-deep);
 	--color-ochre: var(--ochre);
+	--color-ochre-deep: var(--ochre-deep);
 	--color-moss: var(--moss);
+	--color-moss-deep: var(--moss-deep);
 	--color-plum: var(--plum);
 	--color-sand: var(--sand);
 
@@ -52,18 +50,28 @@
 	--color-accent-warm-deep: var(--accent-warm-deep);
 	--color-on-accent-warm: var(--on-accent-warm);
 	--color-accent-second: var(--accent-second);
+	--color-on-accent-second: var(--on-accent-second);
 	--color-accent-calm: var(--accent-calm);
+	--color-accent-calm-deep: var(--accent-calm-deep);
+	--color-on-accent-calm: var(--on-accent-calm);
 	--color-accent-rare: var(--accent-rare);
+	--color-on-accent-rare: var(--on-accent-rare);
 	--color-accent-fill: var(--accent-fill);
 	--color-positive: var(--positive);
+	--color-on-positive: var(--on-positive);
 	--color-caution: var(--caution);
+	--color-caution-deep: var(--caution-deep);
+	--color-on-caution: var(--on-caution);
 	--color-negative: var(--negative);
+	--color-on-negative: var(--on-negative);
 	--color-highlight: var(--highlight);
 	--color-highlight-2: var(--highlight-2);
 	--color-muted: var(--muted);
 	--color-muted-strong: var(--muted-strong);
-	/* chart roles (css/charts.css): fill-chart-emphasis, text-chart-text-muted, stroke-chart-grid … */
+
+	/* chart roles & ramps */
 	--color-chart-emphasis: var(--chart-emphasis);
+	--color-chart-emphasis-deep: var(--chart-emphasis-deep);
 	--color-chart-secondary: var(--chart-secondary);
 	--color-chart-context: var(--chart-context);
 	--color-chart-context-strong: var(--chart-context-strong);
@@ -78,21 +86,60 @@
 	--color-series-6: var(--series-6);
 	--color-series-7: var(--series-7);
 	--color-series-8: var(--series-8);
+	--color-seq-1: var(--seq-1);
+	--color-seq-2: var(--seq-2);
+	--color-seq-3: var(--seq-3);
+	--color-seq-4: var(--seq-4);
+	--color-seq-5: var(--seq-5);
+	--color-seq-6: var(--seq-6);
+	--color-seq-7: var(--seq-7);
+	--color-div-1: var(--div-1);
+	--color-div-2: var(--div-2);
+	--color-div-3: var(--div-3);
+	--color-div-4: var(--div-4);
+	--color-div-5: var(--div-5);
+	--color-div-6: var(--div-6);
+	--color-div-7: var(--div-7);
 
 	/* semantic roles */
 	--color-fg-1: var(--fg-1);
 	--color-fg-2: var(--fg-2);
 	--color-fg-3: var(--fg-3);
 	--color-fg-muted: var(--fg-muted);
+	--color-fg-subtle: var(--fg-subtle);
+	--color-fg-on-primary: var(--fg-on-primary);
+	--color-fg-on-warm: var(--fg-on-warm);
+	--color-fg-on-inverse: var(--fg-on-inverse);
 	--color-bg: var(--bg);
 	--color-bg-elevated: var(--bg-elevated);
 	--color-bg-warm: var(--bg-warm);
 	--color-bg-inverse: var(--bg-inverse);
+	--color-bg-primary: var(--bg-primary);
+	--color-bg-accent-warm: var(--bg-accent-warm);
 	--color-border: var(--border);
 	--color-border-strong: var(--border-strong);
+	--color-border-hairline: var(--border-hairline);
 	--color-link: var(--link);
+	--color-link-hover: var(--link-hover);
+	--color-success: var(--success);
+	--color-on-success: var(--on-success);
+	--color-warning: var(--warning);
+	--color-warning-text: var(--warning-text);
+	--color-on-warning: var(--on-warning);
+	--color-danger: var(--danger);
+	--color-on-danger: var(--on-danger);
 
+	/* radii */
+	--radius-xs: var(--radius-xs);
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius-md);
 	--radius-card: var(--radius-md);
+	--radius-lg: var(--radius-lg);
+	--radius-xl: var(--radius-xl);
+	--radius-2xl: var(--radius-2xl);
+	--radius-pill: var(--radius-pill);
+
+	/* shadows */
 	--shadow-hairline: var(--shadow-hairline);
 	--shadow-xs: var(--shadow-xs);
 	--shadow-sm: var(--shadow-sm);

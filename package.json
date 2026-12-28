@@ -1,22 +1,72 @@
 {
   "name": "@artificiality/design-kit",
-  "version": "1.5.1",
-  "description": "Artificiality Institute design kit: foundations, named colors, palettes with chart ramps, semantic roles, chart roles and the chart style guide, Tailwind theme, fonts and logos.",
+  "version": "2.0.0",
+  "description": "Artificiality Institute design kit v2: foundations, named colors, palettes with WCAG-checked contrast, semantic roles, chart roles, Tailwind v4 theme, WOFF2 webfonts, tokens.json, cross-subdomain auth helpers, and shared Svelte 5 chrome, UI, and discussion primitives.",
   "license": "MIT",
   "type": "module",
-  "files": ["css", "fonts", "assets", "bin", "scripts", "docs", "README.md", "CLAUDE.md", "AGENTS.md", "LICENSE"],
+  "svelte": "./src/chrome/index.js",
+  "files": [
+    "css",
+    "fonts",
+    "assets",
+    "src",
+    "tokens.json",
+    "bin",
+    "scripts",
+    "docs",
+    "README.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./css/kit.css",
     "./css/*": "./css/*",
     "./palettes/*": "./css/palettes/*",
     "./tailwind": "./css/tailwind.css",
+    "./tokens.json": "./tokens.json",
+    "./auth": {
+      "types": "./src/auth/index.d.ts",
+      "default": "./src/auth/index.js"
+    },
+    "./chrome": {
+      "svelte": "./src/chrome/index.js",
+      "types": "./src/chrome/index.d.ts",
+      "default": "./src/chrome/index.js"
+    },
+    "./ui": {
+      "svelte": "./src/ui/index.js",
+      "types": "./src/ui/index.d.ts",
+      "default": "./src/ui/index.js"
+    },
+    "./discussion": {
+      "svelte": "./src/discussion/index.js",
+      "types": "./src/discussion/index.d.ts",
+      "default": "./src/discussion/index.js"
+    },
     "./package.json": "./package.json"
   },
   "bin": {
     "design-kit-install": "./bin/install-assets.mjs"
   },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "svelte": "^5.58.0",
+    "svelte-check": "^4.7.8",
+    "typescript": "^5.8.3",
+    "wawoff2": "^2.0.1"
+  },
   "scripts": {
-    "check": "node scripts/check-palettes.mjs",
+    "check": "node scripts/check-palettes.mjs && node scripts/check-tokens.mjs && node scripts/test-auth.mjs && svelte-check --tsconfig ./tsconfig.json",
+    "build:woff2": "node scripts/build-woff2.mjs",
+    "build:tokens": "node scripts/check-tokens.mjs --write",
     "preview": "node scripts/serve-preview.mjs"
   },
   "repository": {

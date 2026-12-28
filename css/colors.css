@@ -15,9 +15,11 @@
 
   /* — Earth accents ———————————————————————————————————————————————————— */
   --clay:              #C8643C;   /* terracotta: call-outs, highlight */
-  --clay-deep:         #A04E2C;
-  --ochre:             #D9A441;   /* mustard: secondary accent */
-  --moss:              #6B7A4F;   /* green: tags, success */
+  --clay-deep:         #A04E2C;   /* body contrast on paper & paper contrast on fill (5.5:1) */
+  --ochre:             #D9A441;   /* mustard: secondary accent & caution fill */
+  --ochre-deep:        #8A6214;   /* accessible caution text on paper (5.2:1) */
+  --moss:              #6B7A4F;   /* green: chart series & calm washes */
+  --moss-deep:         #55643D;   /* accessible positive/calm text & badge fill (5.8:1) */
   --plum:              #6E3A4E;   /* rare, editorial flourish */
   --sand:              #E8DCC0;   /* subdued fills */
 

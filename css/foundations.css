@@ -2,7 +2,7 @@
    Artificiality Institute design kit — Layer 1: foundations
    Things that never vary between palettes: fonts, the warm neutrals (ink and
    paper), the type scale, spacing, radii, shadows, motion, layout, and the
-   base element styles.
+   focus ring tokens.
 
    Tone: warm, earthy, intellectual. Ink on paper, not text on screen.
    Never pure black, cold grays, or blue-tinted shadows.
@@ -10,45 +10,58 @@
 
 /* ---------- Webfonts (all self-hosted; OFL texts live in fonts/) ---------- */
 /* Projects copy fonts/ to static/fonts/ (bin/install-assets.mjs does it), so
-   these /fonts/ paths resolve on the web, in headless rendering and offline. */
+   these /fonts/ paths resolve on the web (.woff2), in headless rendering and
+   offline (.ttf fallback). */
 
 @font-face { font-family: "Hedvig Letters Serif"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("/fonts/HedvigLettersSerif_18pt-Regular.ttf") format("truetype"); }
+  src: url("/fonts/HedvigLettersSerif_18pt-Regular.woff2") format("woff2"),
+       url("/fonts/HedvigLettersSerif_18pt-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Hedvig Letters Serif 14pt"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("/fonts/HedvigLettersSerif_14pt-Regular.ttf") format("truetype"); }
+  src: url("/fonts/HedvigLettersSerif_14pt-Regular.woff2") format("woff2"),
+       url("/fonts/HedvigLettersSerif_14pt-Regular.ttf") format("truetype"); }
 
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 300; font-display: swap;
-  src: url("/fonts/Literata_18pt-Light.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-Light.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-Light.ttf") format("truetype"); }
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 300; font-display: swap;
-  src: url("/fonts/Literata_18pt-LightItalic.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-LightItalic.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-LightItalic.ttf") format("truetype"); }
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("/fonts/Literata_18pt-Regular.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-Regular.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-Regular.ttf") format("truetype"); }
 /* No upright-italic 400 shipped; italic body maps to the Light italic cut. */
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 400; font-display: swap;
-  src: url("/fonts/Literata_18pt-LightItalic.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-LightItalic.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-LightItalic.ttf") format("truetype"); }
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 600; font-display: swap;
-  src: url("/fonts/Literata_18pt-SemiBold.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-SemiBold.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-SemiBold.ttf") format("truetype"); }
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url("/fonts/Literata_18pt-Bold.ttf") format("truetype"); }
+  src: url("/fonts/Literata_18pt-Bold.woff2") format("woff2"),
+       url("/fonts/Literata_18pt-Bold.ttf") format("truetype"); }
 
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/Inter[opsz,wght].ttf") format("truetype"); }
+  src: url("/fonts/Inter[opsz,wght].woff2") format("woff2"),
+       url("/fonts/Inter[opsz,wght].ttf") format("truetype"); }
 @font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap;
-  src: url("/fonts/Inter-Italic[opsz,wght].ttf") format("truetype"); }
+  src: url("/fonts/Inter-Italic[opsz,wght].woff2") format("woff2"),
+       url("/fonts/Inter-Italic[opsz,wght].ttf") format("truetype"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
-  src: url("/fonts/JetBrainsMono[wght].ttf") format("truetype"); }
+  src: url("/fonts/JetBrainsMono[wght].woff2") format("woff2"),
+       url("/fonts/JetBrainsMono[wght].ttf") format("truetype"); }
 @font-face { font-family: "JetBrains Mono"; font-style: italic; font-weight: 100 800; font-display: swap;
-  src: url("/fonts/JetBrainsMono-Italic[wght].ttf") format("truetype"); }
+  src: url("/fonts/JetBrainsMono-Italic[wght].woff2") format("woff2"),
+       url("/fonts/JetBrainsMono-Italic[wght].ttf") format("truetype"); }
 
 :root {
   /* ============================ NEUTRALS ============================ */
 
   /* — Ink (warm-leaning) ——————————————————————————————————————————— */
-  --ink-1000:          #1A1A18;   /* deepest text — almost black */
+  --ink-1000:          #1A1A18;   /* deepest text — almost black (16.5:1 on paper) */
   --ink-900:           #232323;   /* primary text (sampled from the icon) */
-  --ink-700:           #3D3D3A;   /* strong secondary */
-  --ink-500:           #6B6B66;   /* muted body */
-  --ink-400:           #8E8E87;   /* placeholder / caption */
+  --ink-700:           #3D3D3A;   /* strong secondary (10.2:1 on paper) */
+  --ink-500:           #6B6B66;   /* muted body (5.05:1 on paper — WCAG AA) */
+  --ink-400:           #8E8E87;   /* decorative hairline / placeholder (non-essential text only) */
   --ink-300:           #B8B6AE;   /* hairline-strong */
   --ink-200:           #D9D6CC;   /* hairline / divider */
   --ink-100:           #ECE9DF;   /* subtle fill */
@@ -67,15 +80,14 @@
   --font-mono:         "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
 
   /* Type scale (modular, ~1.2 ratio scaled for editorial use).
-     The page's base size is 17px: semantic.css sets it on <html>, so on a page 1rem is 17px.
-     The px beside each step is its size at a 16px rem; on a page it is 6.25% larger
-     (text-lg is 20.2px, measure-base is 748px). Kept on purpose: the Journal's reading
-     comparison of 19 November 2026 chose these sizes as they render. */
+     In v2.0, <html> stays at 100% (1rem = 16px browser default) so Tailwind spacing
+     and layout utilities never inflate, while body uses --text-base (17px) and desktop
+     long-form reading uses --text-lg (20px) in --measure-reading (646px, ~66 chars/line). */
   --text-2xs:          0.75rem;     /* 12px — fine print, captions */
   --text-xs:           0.8125rem;   /* 13px — meta, eyebrow */
   --text-sm:           0.9375rem;   /* 15px — small body */
   --text-base:         1.0625rem;   /* 17px — body (literary) */
-  --text-lg:           1.1875rem;   /* 19px — emphasized body */
+  --text-lg:           1.25rem;     /* 20px — desktop long-form reading & emphasized body */
   --text-xl:           1.375rem;    /* 22px — lead / large body */
   --text-2xl:          1.75rem;     /* 28px — h4 / sub-section */
   --text-3xl:          2.25rem;     /* 36px — h3 */
@@ -155,9 +167,9 @@
   --duration-slower:   600ms;
 
   /* ============================ LAYOUT ============================ */
-  --measure-narrow:    36rem;       /* 576px — long-form prose */
-  --measure-base:      44rem;       /* 704px — essays */
-  --measure-reading:   38rem;       /* 646px on a page — the reading column, about 66 characters a line */
+  --measure-narrow:    36rem;       /* 576px — compact prose */
+  --measure-base:      44rem;       /* 704px — wide essays */
+  --measure-reading:   40.375rem;   /* 646px — the reading column, ~66 characters a line */
   --measure-wide:      62rem;       /* 992px — wide layouts */
   --container:         76rem;       /* 1216px — page max */
 }

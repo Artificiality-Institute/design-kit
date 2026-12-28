@@ -1,6 +1,6 @@
 /* =========================================================================
    Palette template. Copy to <name>.css and fill every slot.
-   scripts/check-palettes.mjs fails if a slot is missing.
+   scripts/check-palettes.mjs fails if a slot is missing or fails WCAG contrast.
 
    Rules:
    - Slot names are fixed; components and chart recipes only ever name slots.
@@ -10,9 +10,11 @@
    - Variants you don't have hexes for can be derived, e.g.
        --primary-tint: color-mix(in oklab, var(--primary) 15%, var(--paper));
        --primary-deep: color-mix(in oklab, var(--primary) 80%, var(--ink-1000));
-   - Check contrast: on-* colors should reach 4.5:1 against their surface for
-     body text, or 3:1 if the surface only ever carries display-size text
-     (say which in a comment, as institute.css does).
+   - Contrast: scripts/check-palettes.mjs asserts >= 4.5:1 AA for normal-text
+     pairings (--on-primary on --primary, --on-accent-warm on --accent-warm-deep,
+     --on-accent-calm on --accent-calm-deep, --on-positive on --positive,
+     --on-caution on --caution, --caution-deep on --paper, --on-negative on
+     --negative) and >= 3.0:1 for display-only pairings.
    - Sequential and diverging ramps: 7 steps, interpolated in OKLab.
    ========================================================================= */
 
@@ -31,14 +33,19 @@
   --accent-second:     ;
   --on-accent-second:  ;
   --accent-calm:       ;
+  --accent-calm-deep:  ;
   --on-accent-calm:    ;
   --accent-rare:       ;
   --on-accent-rare:    ;
   --accent-fill:       ;
 
   --positive:          ;
+  --on-positive:       ;
   --caution:           ;
+  --caution-deep:      ;
+  --on-caution:        ;
   --negative:          ;
+  --on-negative:       ;
 
   --series-1: ; --series-2: ; --series-3: ; --series-4: ;
   --series-5: ; --series-6: ; --series-7: ; --series-8: ;

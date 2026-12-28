@@ -16,21 +16,26 @@
   --on-primary:        var(--paper);          /* 9.9:1 on primary */
 
   /* — Accents —————————————————————————————————————————————————————————— */
-  --accent-warm:       var(--clay);           /* highlights, call-outs */
-  --accent-warm-deep:  var(--clay-deep);      /* body text on paper: 5.5:1 */
-  --on-accent-warm:    var(--paper);          /* display sizes only (3.7:1) */
+  --accent-warm:       var(--clay);           /* chart strokes, display call-outs (3.7:1 vs paper) */
+  --accent-warm-deep:  var(--clay-deep);      /* body text & warm mood surface (5.5:1 vs paper) */
+  --on-accent-warm:    var(--paper);          /* 5.5:1 on accent-warm-deep; 3.7:1 display on accent-warm */
   --accent-second:     var(--ochre);
-  --on-accent-second:  var(--ink-1000);       /* 7.8:1 */
-  --accent-calm:       var(--moss);
-  --on-accent-calm:    var(--paper);          /* 4.4:1: large text */
+  --on-accent-second:  var(--ink-1000);       /* 7.8:1 on accent-second */
+  --accent-calm:       var(--moss);           /* chart strokes & calm accents */
+  --accent-calm-deep:  var(--moss-deep);      /* body text & filled calm pills (5.8:1 vs paper) */
+  --on-accent-calm:    var(--paper);          /* 5.8:1 on accent-calm-deep; 4.4:1 large text on accent-calm */
   --accent-rare:       var(--plum);
-  --on-accent-rare:    var(--paper);          /* 8.3:1 */
+  --on-accent-rare:    var(--paper);          /* 8.3:1 on accent-rare */
   --accent-fill:       var(--sand);           /* subdued fills */
 
   /* — Status —————————————————————————————————————————————————————————— */
-  --positive:          var(--moss);
-  --caution:           var(--ochre);
-  --negative:          var(--clay-deep);
+  --positive:          var(--moss-deep);      /* 5.8:1 on paper */
+  --on-positive:       var(--paper);          /* 5.8:1 on positive */
+  --caution:           var(--ochre);          /* caution surface / border */
+  --caution-deep:      var(--ochre-deep);     /* 5.2:1 caution text on paper */
+  --on-caution:        var(--ink-1000);       /* 7.8:1 text on caution surface */
+  --negative:          var(--clay-deep);      /* 5.5:1 on paper */
+  --on-negative:       var(--paper);          /* 5.5:1 on negative */
 
   /* — Chart: categorical series (use in order; 7 and 8 are the "rest") — */
   --series-1:          var(--brand-blue);
@@ -42,7 +47,7 @@
   --series-7:          var(--ink-500);
   --series-8:          var(--ink-300);
 
-  /* — Chart: the one-versus-many pattern (Oregon against the rest) ———— */
+  /* — Chart: the one-versus-many pattern (featured subject against the rest) */
   --highlight:         var(--brand-blue);
   --highlight-2:       var(--clay);
   --muted:             var(--ink-300);
