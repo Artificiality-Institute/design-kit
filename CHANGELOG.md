@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 — 2026-12-28
+
+Ecosystem v2 foundation release: layered CSS, verified WCAG AA contrast across every palette and status pairing, `.woff2` self-hosted fonts, machine-readable `tokens.json`, cross-subdomain auth/OTP helpers, and shared Svelte 5 chrome, UI, and discussion primitives.
+
+- **CSS `@layer` hygiene & standard `1rem = 16px` root (`css/semantic.css`, `css/foundations.css`, `css/longform.css`)**: `html` stays at `100%` (`16px`) while `body` sets `font-size: var(--text-base)` (`17px`) and `--measure-reading` (`40.375rem` / `646px`) + `--text-lg` (`1.25rem` / `20px`) preserve the exact Journal reading proportions without inflating Tailwind spacing/layout utilities. Base element defaults sit inside `@layer base` (with `font-synthesis: none` and `"liga" 0` on `h1–h4` and `.display`) and kit classes sit inside `@layer components`.
+- **WCAG 2.1 AA contrast fixes & automated palette enforcement (`css/colors.css`, `css/palettes/`, `scripts/check-palettes.mjs`)**: `--fg-muted` resolves to `--ink-500` (`5.05:1` on `--paper`, `4.75:1` on `--paper-soft`); adds `--ochre-deep` / `--caution-deep` (`5.2:1` on `--paper`), `--on-caution` (`7.8:1` on `--caution`), `--moss-deep` / `--accent-calm-deep` (`5.8:1`), `--on-positive`, and `--on-negative`. `npm run check` now mathematically verifies 19 contrast pairings on every palette.
+- **Self-hosted `.woff2` webfonts (`fonts/*.woff2`) & `tokens.json`**: All 11 self-hosted font cuts ship as compressed `.woff2` (62% smaller: `3.5 MB → 1.3 MB`) alongside `.ttf` fallbacks for headless renderers. `tokens.json` exports all foundations, named colors, and `institute` palette slots, verified in CI by `scripts/check-tokens.mjs`.
+- **Chart frames, asymmetric marginalia, and PWA safe-area utilities**: Adds `.chart-frame-card`, `.chart-frame-portrait`, `.chart-frame-square`, and `.chart-frame-email` to `css/charts.css`; adds `.lf-grid`, `.lf-aside` (`>= 75rem` right-margin column), and `#p-*` `:target` warm highlight fade to `css/longform.css`; expands `css/tailwind.css` `@theme inline` and adds `.pt-safe`/`.pb-safe`/`.pl-safe`/`.pr-safe` utilities.
+- **New subpaths (`@artificiality/design-kit/{auth,chrome,ui,discussion}`)**:
+  - `./auth`: `cookieDomainForHost`, `supabaseCookieOptions` (`.artificialityinstitute.org` SSO cookie sharing), `safeNextPath`, `normalizeOtpCode`, `isValidOtpCode` (6–8 digits), `buildConfirmLink`, and `parseConfirmParams`.
+  - `./chrome`: `FontPreloads`, `Monogram`, `Wordmark`, `SiteHeader`, `MinimalInstituteHeader`, `SiteFooter`, `UniversalSearchModal` (`Cmd+K`), and `OtpSignInCard`.
+  - `./ui`: `Button`, `Field`, `Dialog`, `PopoverMenu`, `CitationCard`, `Plate` (deterministic seeded SVG specimen plate), `SentenceSetting`, `RecordRow`, `ReceiptLine`, `RelationshipRow`, `DecisionCard`, and `BatchCommitBar`.
+  - `./discussion`: `safeDiscussionHref`, `parseDiscussionBody` (zero-HTML AST), `UnreadDivider`, `LinkCard`, `PostCard`, `Composer` (JPEG resize + required inline `alt`-text input), `ConversationList`, and `ThreadView`.
+
 ## 1.5.1 — 2026-12-25
 
 The chart style guide only; no stylesheet changes and nothing drawn changes because of the kit.
