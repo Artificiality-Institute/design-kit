@@ -1,0 +1,51 @@
+/* =========================================================================
+   Artificiality Institute design kit — Studio CSS Layer (v2.1)
+   Viewport-anchored spatial layout, Inter UI density, tabular numerals,
+   and hairline chrome for calm, Apple-intuitive backstage tools.
+   ========================================================================= */
+
+@layer components {
+  .dk-studio-app {
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--fg-1);
+    background: var(--bg);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dk-tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .dk-kbd-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3rem;
+    padding: 0.06rem 0.34rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--fg-muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+  }
+
+  .dk-hairline-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .dk-studio-section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+}
