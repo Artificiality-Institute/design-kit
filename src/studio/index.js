@@ -13,6 +13,8 @@ export { default as AutoSaveIndicator } from './AutoSaveIndicator.svelte';
 export { default as StudioList } from './StudioList.svelte';
 export { default as ShortcutSheet } from './ShortcutSheet.svelte';
 export { default as MetricStrip } from './MetricStrip.svelte';
+export { default as SuggestedEditsCard } from './SuggestedEditsCard.svelte';
+export { default as AssociateCoEditor } from './AssociateCoEditor.svelte';
 export {
 	getToasts,
 	pushToast,

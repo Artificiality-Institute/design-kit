@@ -42,6 +42,15 @@ export {
 	type MetricItem
 } from './MetricStrip.svelte';
 export {
+	default as SuggestedEditsCard,
+	type SuggestedFieldEdit
+} from './SuggestedEditsCard.svelte';
+export {
+	default as AssociateCoEditor,
+	type CoEditMessage,
+	type CoEditPromptChip
+} from './AssociateCoEditor.svelte';
+export {
 	getToasts,
 	pushToast,
 	dismissToast,
