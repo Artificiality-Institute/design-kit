@@ -1,6 +1,6 @@
 {
   "name": "@artificiality/design-kit",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Artificiality Institute design kit v2.1: foundations, named colors, palettes with WCAG-checked contrast, semantic roles, chart roles, Tailwind v4 theme, WOFF2 webfonts, tokens.json, cross-subdomain auth helpers, and shared Svelte 5 chrome, UI, discussion, and Apple-intuitive backstage Studio primitives.",
   "license": "MIT",
   "type": "module",
