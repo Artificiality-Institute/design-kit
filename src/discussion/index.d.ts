@@ -3,6 +3,7 @@ export {
   parseInline,
   parseDiscussionBody,
   classifyPreviewUrl,
+  extractMentionedIds,
   type InlineSpan,
   type DiscussionBlock
 } from './safeFormat.js';
@@ -11,9 +12,16 @@ export {
   default as LinkCard,
   type LinkPreviewData
 } from './LinkCard.svelte';
+export { default as ImageLightbox } from './ImageLightbox.svelte';
+export {
+  default as MentionTextarea,
+  type MentionMember
+} from './MentionTextarea.svelte';
+export { default as SpacePromptBanner } from './SpacePromptBanner.svelte';
 export {
   default as PostCard,
   type PostImageItem,
+  type PostFileItem,
   type PostQuoteRef,
   type DiscussionPostItem
 } from './PostCard.svelte';

@@ -25,14 +25,79 @@ export function safeDiscussionHref(raw) {
 }
 
 /**
- * @typedef {{ type: 'text'; text: string } | { type: 'bold'; text: string } | { type: 'italic'; text: string } | { type: 'link'; label: string; href: string }} InlineSpan
+ * @typedef {{ type: 'text'; text: string } | { type: 'bold'; text: string } | { type: 'italic'; text: string } | { type: 'link'; label: string; href: string } | { type: 'mention'; text: string }} InlineSpan
  */
 
 /**
- * @param {string} line
+ * Splits text spans so `@Full Name` occurrences matching known space members are highlighted.
+ * @param {string} text
+ * @param {string[]} sortedNames
  * @returns {InlineSpan[]}
  */
-export function parseInline(line) {
+function highlightMentions(text, sortedNames) {
+  if (!sortedNames.length || !text.includes('@')) {
+    return [{ type: 'text', text }];
+  }
+  /** @type {InlineSpan[]} */
+  const out = [];
+  const lower = text.toLowerCase();
+  let cursor = 0;
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] !== '@') {
+      i++;
+      continue;
+    }
+    const prev = i === 0 ? '' : text[i - 1];
+    if (prev && /[\p{L}\p{N}_]/u.test(prev)) {
+      i++;
+      continue;
+    }
+    let matched = '';
+    for (const name of sortedNames) {
+      const target = name.toLowerCase();
+      if (!lower.startsWith(target, i + 1)) continue;
+      const afterIdx = i + 1 + name.length;
+      const next = afterIdx >= text.length ? '' : text[afterIdx];
+      if (!next || !/[\p{L}\p{N}_]/u.test(next)) {
+        matched = text.slice(i, afterIdx);
+        break;
+      }
+    }
+    if (matched) {
+      if (i > cursor) {
+        out.push({ type: 'text', text: text.slice(cursor, i) });
+      }
+      out.push({ type: 'mention', text: matched });
+      i += matched.length;
+      cursor = i;
+    } else {
+      i++;
+    }
+  }
+  if (cursor < text.length) {
+    out.push({ type: 'text', text: text.slice(cursor) });
+  }
+  return out;
+}
+
+/**
+ * @param {string[]} mentionNames
+ * @returns {string[]}
+ */
+function normalizeMentionNames(mentionNames) {
+  return [...new Set((mentionNames ?? []).map((n) => String(n ?? '').trim()).filter((n) => n.length >= 2))].sort(
+    (a, b) => b.length - a.length
+  );
+}
+
+/**
+ * @param {string} line
+ * @param {string[]} [mentionNames]
+ * @returns {InlineSpan[]}
+ */
+export function parseInline(line, mentionNames = []) {
+  const sortedNames = normalizeMentionNames(mentionNames);
   /** @type {InlineSpan[]} */
   const out = [];
   const tokenRe =
@@ -41,7 +106,7 @@ export function parseInline(line) {
   for (const m of line.matchAll(tokenRe)) {
     const idx = m.index ?? 0;
     if (idx > last) {
-      out.push({ type: 'text', text: line.slice(last, idx) });
+      out.push(...highlightMentions(line.slice(last, idx), sortedNames));
     }
     if (m[1] !== undefined && m[2] !== undefined) {
       const safe = safeDiscussionHref(m[2]);
@@ -72,7 +137,7 @@ export function parseInline(line) {
     last = idx + m[0].length;
   }
   if (last < line.length) {
-    out.push({ type: 'text', text: line.slice(last) });
+    out.push(...highlightMentions(line.slice(last), sortedNames));
   }
   return out;
 }
@@ -83,9 +148,10 @@ export function parseInline(line) {
 
 /**
  * @param {string} body
+ * @param {string[]} [mentionNames]
  * @returns {DiscussionBlock[]}
  */
-export function parseDiscussionBody(body) {
+export function parseDiscussionBody(body, mentionNames = []) {
   const lines = String(body ?? '').replace(/\r\n/g, '\n').split('\n');
   /** @type {DiscussionBlock[]} */
   const blocks = [];
@@ -100,13 +166,13 @@ export function parseDiscussionBody(body) {
 
   const flushPara = () => {
     if (paraBuf.length) {
-      blocks.push({ type: 'paragraph', spans: parseInline(paraBuf.join(' ')) });
+      blocks.push({ type: 'paragraph', spans: parseInline(paraBuf.join(' '), mentionNames) });
       paraBuf = [];
     }
   };
   const flushQuote = () => {
     if (quoteBuf.length) {
-      blocks.push({ type: 'quote', spans: parseInline(quoteBuf.join(' ')) });
+      blocks.push({ type: 'quote', spans: parseInline(quoteBuf.join(' '), mentionNames) });
       quoteBuf = [];
     }
   };
@@ -140,7 +206,7 @@ export function parseDiscussionBody(body) {
       flushPara();
       flushQuote();
       flushOl();
-      ulBuf.push(parseInline(ulMatch[1]));
+      ulBuf.push(parseInline(ulMatch[1], mentionNames));
       continue;
     }
     const olMatch = line.match(/^\d+\.\s+(.+)$/);
@@ -148,7 +214,7 @@ export function parseDiscussionBody(body) {
       flushPara();
       flushQuote();
       flushUl();
-      olBuf.push(parseInline(olMatch[1]));
+      olBuf.push(parseInline(olMatch[1], mentionNames));
       continue;
     }
     const quoteMatch = line.match(/^>\s*(.+)$/);
@@ -166,6 +232,43 @@ export function parseDiscussionBody(body) {
   }
   flushAll();
   return blocks;
+}
+
+/**
+ * Extracts deduplicated mentioned user IDs (up to 10) whose `@Name` appears in `body`.
+ * @param {string} body
+ * @param {Array<{ userId: string; name: string }>} members
+ * @returns {string[]}
+ */
+export function extractMentionedIds(body, members) {
+  const text = String(body ?? '');
+  if (!text.includes('@') || !Array.isArray(members) || members.length === 0) return [];
+  const lower = text.toLowerCase();
+  /** @type {Set<string>} */
+  const found = new Set();
+  const sorted = [...members]
+    .filter((m) => m && m.userId && m.name && m.name.trim().length >= 2)
+    .sort((a, b) => b.name.length - a.name.length);
+  for (const member of sorted) {
+    if (found.size >= 10) break;
+    const needle = `@${member.name.trim().toLowerCase()}`;
+    let from = 0;
+    while (from < lower.length) {
+      const idx = lower.indexOf(needle, from);
+      if (idx === -1) break;
+      const prev = idx === 0 ? '' : lower[idx - 1];
+      const afterIdx = idx + needle.length;
+      const next = afterIdx >= lower.length ? '' : lower[afterIdx];
+      const validBefore = !prev || !/[\p{L}\p{N}_]/u.test(prev);
+      const validAfter = !next || !/[\p{L}\p{N}_]/u.test(next);
+      if (validBefore && validAfter) {
+        found.add(member.userId);
+        break;
+      }
+      from = idx + 1;
+    }
+  }
+  return [...found];
 }
 
 /**

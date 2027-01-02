@@ -2,7 +2,8 @@ export type InlineSpan =
   | { type: 'text'; text: string }
   | { type: 'bold'; text: string }
   | { type: 'italic'; text: string }
-  | { type: 'link'; label: string; href: string };
+  | { type: 'link'; label: string; href: string }
+  | { type: 'mention'; text: string };
 
 export type DiscussionBlock =
   | { type: 'paragraph'; spans: InlineSpan[] }
@@ -11,6 +12,10 @@ export type DiscussionBlock =
   | { type: 'ol'; items: InlineSpan[][] };
 
 export declare function safeDiscussionHref(raw: string): string | null;
-export declare function parseInline(line: string): InlineSpan[];
-export declare function parseDiscussionBody(body: string): DiscussionBlock[];
+export declare function parseInline(line: string, mentionNames?: string[]): InlineSpan[];
+export declare function parseDiscussionBody(body: string, mentionNames?: string[]): DiscussionBlock[];
 export declare function classifyPreviewUrl(url: string): 'journal' | 'commons' | 'video' | 'external';
+export declare function extractMentionedIds(
+  body: string,
+  members: Array<{ userId: string; name: string }>
+): string[];
