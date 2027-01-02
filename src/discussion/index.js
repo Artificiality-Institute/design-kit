@@ -1,7 +1,8 @@
 export {
   safeDiscussionHref,
   parseInline,
-  parseDiscussionBody
+  parseDiscussionBody,
+  classifyPreviewUrl
 } from './safeFormat.js';
 export { default as UnreadDivider } from './UnreadDivider.svelte';
 export { default as LinkCard } from './LinkCard.svelte';

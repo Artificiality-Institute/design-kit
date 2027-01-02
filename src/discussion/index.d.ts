@@ -2,6 +2,7 @@ export {
   safeDiscussionHref,
   parseInline,
   parseDiscussionBody,
+  classifyPreviewUrl,
   type InlineSpan,
   type DiscussionBlock
 } from './safeFormat.js';

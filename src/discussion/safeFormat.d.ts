@@ -13,3 +13,4 @@ export type DiscussionBlock =
 export declare function safeDiscussionHref(raw: string): string | null;
 export declare function parseInline(line: string): InlineSpan[];
 export declare function parseDiscussionBody(body: string): DiscussionBlock[];
+export declare function classifyPreviewUrl(url: string): 'journal' | 'commons' | 'video' | 'external';

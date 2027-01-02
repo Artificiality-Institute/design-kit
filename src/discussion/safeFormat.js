@@ -167,3 +167,21 @@ export function parseDiscussionBody(body) {
   flushAll();
   return blocks;
 }
+
+/**
+ * Classifies a link preview URL into a house card kind or external link.
+ * @param {string} url
+ * @returns {'journal' | 'commons' | 'video' | 'external'}
+ */
+export function classifyPreviewUrl(url) {
+  const s = String(url ?? '').trim();
+  if (s.startsWith('https://journal.artificialityinstitute.org')) return 'journal';
+  if (
+    s.startsWith('https://ourliveswithai.org') ||
+    s.startsWith('https://commons.artificialityinstitute.org')
+  ) {
+    return 'commons';
+  }
+  if (s.startsWith('https://tools.artificialityinstitute.org')) return 'video';
+  return 'external';
+}

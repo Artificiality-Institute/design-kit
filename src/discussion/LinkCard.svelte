@@ -22,7 +22,7 @@
 		preview.kind === 'journal'
 			? 'The Journal'
 			: preview.kind === 'commons'
-				? 'The Commons · Chart'
+				? 'Our Lives with AI · Chart'
 				: preview.kind === 'video'
 					? 'Session recording'
 					: preview.domain ?? 'Referenced link'

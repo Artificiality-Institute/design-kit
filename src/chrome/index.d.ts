@@ -7,6 +7,7 @@ export {
   type EcosystemLink
 } from './SiteHeader.svelte';
 export { default as MinimalInstituteHeader } from './MinimalInstituteHeader.svelte';
+export { default as AppShell } from './AppShell.svelte';
 export {
   default as SiteFooter,
   type FooterLink

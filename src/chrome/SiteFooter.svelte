@@ -11,7 +11,7 @@
 	const DEFAULT_INSTITUTE_LINKS: FooterLink[] = [
 		{ href: 'https://www.artificialityinstitute.org/', title: 'Artificiality Institute', external: true },
 		{ href: 'https://journal.artificialityinstitute.org/', title: 'The Journal', external: true },
-		{ href: 'https://commons.artificialityinstitute.org/', title: 'The Commons: our data', external: true },
+		{ href: 'https://ourliveswithai.org/', title: 'Our Lives with AI', external: true },
 		{ href: 'https://community.artificialityinstitute.org/', title: 'Community', external: true },
 		{ href: 'https://community.artificialityinstitute.org/account', title: 'Your account', external: true },
 		{ href: 'https://www.artificialityinstitute.org/summit', title: 'The Summit', external: true },

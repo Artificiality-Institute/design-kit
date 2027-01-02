@@ -18,7 +18,7 @@
 	const DEFAULT_ECOSYSTEM: EcosystemLink[] = [
 		{ id: 'institute', title: 'Institute', href: 'https://www.artificialityinstitute.org/' },
 		{ id: 'journal', title: 'Journal', href: 'https://journal.artificialityinstitute.org/' },
-		{ id: 'commons', title: 'The Commons', href: 'https://commons.artificialityinstitute.org/' },
+		{ id: 'commons', title: 'Our Lives with AI', href: 'https://ourliveswithai.org/' },
 		{ id: 'community', title: 'Community', href: 'https://community.artificialityinstitute.org/' }
 	];
 
